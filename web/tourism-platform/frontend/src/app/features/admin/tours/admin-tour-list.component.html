@@ -1,0 +1,78 @@
+<section>
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <p class="eyebrow">Content</p>
+      <h1 class="display mt-2 text-5xl font-semibold text-ocean">Tours</h1>
+      <p class="mt-3 text-ink/60">Create journeys and maintain seasonal pricing.</p>
+    </div>
+    <a routerLink="/admin/tours/new" class="rounded-full bg-ocean px-5 py-3 text-sm font-extrabold text-white">
+      New tour
+    </a>
+  </div>
+
+  @if (error()) {
+    <div class="mt-6 rounded-2xl bg-red-50 p-4 text-sm font-semibold text-red-700">
+      {{ error() }}
+    </div>
+  }
+
+  <div class="mt-8 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
+    @if (loading()) {
+      <div class="p-8 text-sm text-ink/50">Loading tours…</div>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[900px] text-left text-sm">
+          <thead class="bg-slate-50 text-xs uppercase tracking-wider text-ink/40">
+            <tr>
+              <th class="px-5 py-4">Tour</th>
+              <th class="px-5 py-4">Type</th>
+              <th class="px-5 py-4">Seasons</th>
+              <th class="px-5 py-4">Status</th>
+              <th class="px-5 py-4">Updated</th>
+              <th></th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-black/5">
+            @for (tour of tours(); track tour.id) {
+              <tr>
+                <td class="px-5 py-4">
+                  <p class="font-bold text-ocean">{{ tour.title }}</p>
+                  <p class="text-xs text-ink/40">{{ tour.slug }}</p>
+                </td>
+                <td class="px-5 py-4">{{ tour.tourType }}</td>
+                <td class="px-5 py-4">{{ tour.seasons.length }}</td>
+                <td class="px-5 py-4">
+                  <span class="rounded-full bg-sand px-3 py-1 text-xs font-bold">
+                    {{ tour.status }}
+                  </span>
+                </td>
+                <td class="px-5 py-4 text-ink/50">
+                  {{ tour.updatedAt | date:'d MMM yyyy' }}
+                </td>
+                <td class="px-5 py-4">
+                  <div class="flex justify-end gap-3">
+                    <a [routerLink]="['/admin/tours', tour.id, 'edit']"
+                       class="font-bold text-ocean">
+                      Edit
+                    </a>
+                    <button type="button" (click)="delete(tour.id)"
+                            class="font-bold text-red-700">
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="p-8 text-center text-ink/50">
+                  No tours found.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

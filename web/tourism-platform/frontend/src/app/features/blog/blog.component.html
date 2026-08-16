@@ -1,0 +1,9 @@
+<main class="pt-28"><section class="bg-sand section-pad"><div class="container-page"><app-section-heading eyebrow="Stories from the island" title="Travel notes for curious people." subtitle="Practical planning, local context and the small details that make a trip feel personal."/><div class="mt-10 flex flex-wrap gap-2">@for(c of categories; track c){<button (click)="category.set(c)" [class.bg-ocean]="category()===c" [class.text-white]="category()===c" class="rounded-full bg-white px-4 py-2.5 text-xs font-extrabold text-ocean">{{c}}</button>}</div></div></section><section class="section-pad"><div class="container-page">
+@if (loading()) {
+<div class="rounded-3xl bg-sand p-12 text-center text-sm font-bold text-ocean">Loading stories…</div>
+} @else if (error()) {
+<div class="rounded-3xl bg-red-50 p-12 text-center text-sm font-bold text-red-700">{{ error() }}</div>
+} @else {
+<div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">@for(post of filtered(); track post.slug){<app-blog-card [post]="post"/>}</div>
+}
+</div></section></main>

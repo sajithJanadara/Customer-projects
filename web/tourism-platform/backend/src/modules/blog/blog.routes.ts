@@ -1,0 +1,11 @@
+import {Router} from 'express';
+import {requireAuth,requireRoles} from '../auth/auth.middleware.js';
+import * as c from './blog.controller.js';
+export const blogRouter=Router();
+blogRouter.get('/admin',requireAuth,requireRoles('ADMIN','EDITOR'),c.listAdmin);
+blogRouter.get('/admin/:id',requireAuth,requireRoles('ADMIN','EDITOR'),c.getAdmin);
+blogRouter.post('/admin',requireAuth,requireRoles('ADMIN','EDITOR'),c.create);
+blogRouter.put('/admin/:id',requireAuth,requireRoles('ADMIN','EDITOR'),c.update);
+blogRouter.delete('/admin/:id',requireAuth,requireRoles('ADMIN'),c.remove);
+blogRouter.get('/',c.listPublic);
+blogRouter.get('/:slug',c.getPublic);

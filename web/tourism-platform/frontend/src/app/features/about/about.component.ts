@@ -1,0 +1,2 @@
+import { Component } from '@angular/core'; import { NgOptimizedImage } from '@angular/common'; import { SectionHeadingComponent } from '../../shared/components/section-heading.component'; import { ButtonComponent } from '../../shared/components/button.component';
+@Component({selector:'app-about',standalone:true,imports:[NgOptimizedImage,SectionHeadingComponent,ButtonComponent],templateUrl: './about.component.html'}) export class AboutComponent{}

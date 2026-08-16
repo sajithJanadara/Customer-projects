@@ -1,0 +1,11 @@
+
+set PATH=C:\Program Files\Java\jdk-17\bin;%PATH%
+jpackage --input input/ --name GemVisionApp --main-jar GemVision-1.0.jar --type app-image --icon GemVisionApp.ico
+jpackage --input input/ --name GemVisionApp --main-jar GemVision-2.0.jar --type app-image --icon GemVisionApp.ico
+jpackage --input input/ --name GemVisionApp --main-jar GemVision-3.0.jar --type app-image --icon GemVisionApp.ico
+
+put jar in input directory 
+
+//error handling
+robocopy D:\empty "D:\Projects\web-cam\build" /purge
+ Remove-Item -LiteralPath "\\?\D:\Projects\web-cam\build" -Force -Recurse

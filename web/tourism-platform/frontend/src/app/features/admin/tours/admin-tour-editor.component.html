@@ -1,0 +1,161 @@
+<section>
+  <div>
+    <p class="eyebrow">Tour CMS</p>
+    <h1 class="display mt-2 text-5xl font-semibold text-ocean">
+      {{ editing() ? 'Edit tour' : 'New tour' }}
+    </h1>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
+    <div class="grid gap-6">
+      <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+        <h2 class="font-extrabold text-ocean">Basic information</h2>
+
+        <div class="mt-5 grid gap-5">
+          <label class="grid gap-2 text-sm font-bold">
+            Title
+            <input formControlName="title" class="field" />
+          </label>
+
+          <label class="grid gap-2 text-sm font-bold">
+            Slug
+            <input formControlName="slug" class="field" />
+          </label>
+
+          <label class="grid gap-2 text-sm font-bold">
+            Summary
+            <textarea rows="3" formControlName="summary" class="field"></textarea>
+          </label>
+
+          <label class="grid gap-2 text-sm font-bold">
+            Description
+            <textarea rows="8" formControlName="description" class="field"></textarea>
+          </label>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="grid gap-2 text-sm font-bold">
+              Duration (days)
+              <input type="number" formControlName="durationDays" class="field" />
+            </label>
+
+            <label class="grid gap-2 text-sm font-bold">
+              Tour type
+              <select formControlName="tourType" class="field">
+                @for (type of types; track type) {
+                  <option [value]="type">{{ type }}</option>
+                }
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+        <h2 class="font-extrabold text-ocean">Hero image</h2>
+
+        <div class="mt-5 grid gap-5">
+          <label class="grid gap-2 text-sm font-bold">
+            Image URL
+            <input formControlName="heroImageUrl" class="field" placeholder="/uploads/tours/..." />
+          </label>
+
+          <label class="grid gap-2 text-sm font-bold">
+            Alt text
+            <input formControlName="heroImageAlt" class="field" />
+          </label>
+        </div>
+      </section>
+
+      <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-ocean">Seasons & pricing</h2>
+          <button type="button" (click)="addSeason()" class="font-bold text-ocean">
+            + Add season
+          </button>
+        </div>
+
+        <div class="mt-5 grid gap-4">
+          @for (season of seasons.controls; track $index; let i = $index) {
+            <div [formGroup]="$any(season)" class="grid gap-4 rounded-2xl bg-slate-50 p-4 md:grid-cols-2 xl:grid-cols-4">
+              <input formControlName="name" class="field" placeholder="Season name" />
+              <input type="date" formControlName="startDate" class="field" />
+              <input type="date" formControlName="endDate" class="field" />
+              <input type="number" formControlName="pricePerPerson" class="field" placeholder="Price" />
+              <input formControlName="currency" class="field" placeholder="USD" />
+              <input type="number" formControlName="minPax" class="field" placeholder="Min pax" />
+              <input type="number" formControlName="maxPax" class="field" placeholder="Max pax" />
+              <select formControlName="status" class="field">
+                <option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+              </select>
+
+              <button type="button" (click)="removeSeason(i)" class="text-left font-bold text-red-700">
+                Remove
+              </button>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="grid gap-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 md:grid-cols-2">
+        <label class="grid gap-2 text-sm font-bold">
+          Inclusions
+          <textarea rows="8" formControlName="inclusionsText" class="field"
+                    placeholder="One item per line"></textarea>
+        </label>
+
+        <label class="grid gap-2 text-sm font-bold">
+          Exclusions
+          <textarea rows="8" formControlName="exclusionsText" class="field"
+                    placeholder="One item per line"></textarea>
+        </label>
+      </section>
+    </div>
+
+    <aside class="h-fit rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 lg:sticky lg:top-24">
+      <h2 class="font-extrabold text-ocean">Publishing</h2>
+
+      <label class="mt-5 flex items-center gap-3 text-sm font-bold">
+        <input type="checkbox" formControlName="featured" />
+        Featured tour
+      </label>
+
+      <label class="mt-5 grid gap-2 text-sm font-bold">
+        Status
+        <select formControlName="status" class="field">
+          <option value="DRAFT">Draft</option>
+          <option value="PUBLISHED">Published</option>
+        </select>
+      </label>
+
+      @if (error()) {
+        <div class="mt-5 rounded-2xl bg-red-50 p-4 text-sm font-semibold text-red-700">
+          {{ error() }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        [disabled]="form.invalid || saving()"
+        class="mt-6 w-full rounded-full bg-ocean px-6 py-4 text-sm font-extrabold text-white disabled:opacity-40"
+      >
+        {{ saving() ? 'Saving…' : 'Save tour' }}
+      </button>
+    </aside>
+  </form>
+</section>
+
+<style>
+  .field {
+    width: 100%;
+    border: 1px solid rgb(0 0 0 / .1);
+    border-radius: 1rem;
+    padding: .75rem 1rem;
+    outline: none;
+    background: white;
+  }
+  .field:focus {
+    border-color: #176b75;
+    box-shadow: 0 0 0 2px rgb(23 107 117 / .12);
+  }
+</style>

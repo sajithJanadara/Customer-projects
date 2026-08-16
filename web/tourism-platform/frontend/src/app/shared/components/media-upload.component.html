@@ -1,0 +1,24 @@
+<div class="grid gap-3">
+  <label class="grid cursor-pointer gap-2 text-sm font-bold">
+    Upload image
+    <input
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      (change)="upload($event)"
+      class="rounded-2xl border border-dashed border-black/15 p-4"
+    />
+  </label>
+
+  @if (uploading()) {
+    <div>
+      <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+        <div class="h-full bg-ocean transition-all" [style.width.%]="progress()"></div>
+      </div>
+      <p class="mt-1 text-xs text-ink/50">{{ progress() }}%</p>
+    </div>
+  }
+
+  @if (error()) {
+    <p class="text-sm font-semibold text-red-700">{{ error() }}</p>
+  }
+</div>

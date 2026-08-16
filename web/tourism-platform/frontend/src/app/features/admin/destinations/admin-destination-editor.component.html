@@ -1,0 +1,108 @@
+<section>
+  <p class="eyebrow">Destination CMS</p>
+  <h1 class="display mt-2 text-5xl font-semibold text-ocean">
+    {{ editing() ? 'Edit destination' : 'New destination' }}
+  </h1>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
+    <div class="grid gap-6">
+      <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+        <h2 class="font-extrabold text-ocean">Content</h2>
+
+        <div class="mt-5 grid gap-5">
+          <label class="grid gap-2 text-sm font-bold">Name
+            <input formControlName="name" class="field" />
+          </label>
+
+          <label class="grid gap-2 text-sm font-bold">Slug
+            <input formControlName="slug" class="field" />
+          </label>
+
+          <label class="grid gap-2 text-sm font-bold">Region
+            <select formControlName="region" class="field">
+              @for (region of regions; track region) {
+                <option [value]="region">{{ region }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="grid gap-2 text-sm font-bold">Teaser
+            <textarea rows="3" formControlName="teaser" class="field"></textarea>
+          </label>
+
+          <label class="grid gap-2 text-sm font-bold">Description
+            <textarea rows="9" formControlName="description" class="field"></textarea>
+          </label>
+
+          <label class="grid gap-2 text-sm font-bold">Best time
+            <input formControlName="bestTime" class="field" />
+          </label>
+        </div>
+      </section>
+
+      <section class="grid gap-5 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 md:grid-cols-2">
+        <label class="grid gap-2 text-sm font-bold">
+          Things to do
+          <textarea rows="8" formControlName="thingsToDoText" class="field"
+                    placeholder="One item per line"></textarea>
+        </label>
+
+        <label class="grid gap-2 text-sm font-bold">
+          Nearby
+          <textarea rows="8" formControlName="nearbyText" class="field"
+                    placeholder="One item per line"></textarea>
+        </label>
+      </section>
+
+      <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+        <h2 class="font-extrabold text-ocean">Hero image</h2>
+        <div class="mt-5 grid gap-5">
+          <app-media-upload (uploaded)="onHeroUploaded($event)" />
+
+          <label class="grid gap-2 text-sm font-bold">URL
+            <input formControlName="heroImageUrl" class="field" />
+          </label>
+          <label class="grid gap-2 text-sm font-bold">Alt text
+            <input formControlName="heroImageAlt" class="field" />
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <aside class="h-fit rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 lg:sticky lg:top-24">
+      <h2 class="font-extrabold text-ocean">Publishing</h2>
+
+      <label class="mt-5 grid gap-2 text-sm font-bold">
+        Status
+        <select formControlName="status" class="field">
+          <option value="DRAFT">Draft</option>
+          <option value="PUBLISHED">Published</option>
+        </select>
+      </label>
+
+      @if (error()) {
+        <div class="mt-5 rounded-2xl bg-red-50 p-4 text-sm font-semibold text-red-700">{{ error() }}</div>
+      }
+
+      <button type="submit" [disabled]="form.invalid || saving()"
+              class="mt-6 w-full rounded-full bg-ocean px-6 py-4 text-sm font-extrabold text-white disabled:opacity-40">
+        {{ saving() ? 'Saving…' : 'Save destination' }}
+      </button>
+    </aside>
+  </form>
+</section>
+
+<style>
+.field {
+  width: 100%;
+  border: 1px solid rgb(0 0 0 / .1);
+  border-radius: 1rem;
+  padding: .75rem 1rem;
+  outline: none;
+  background: white;
+}
+.field:focus {
+  border-color: #176b75;
+  box-shadow: 0 0 0 2px rgb(23 107 117 / .12);
+}
+</style>

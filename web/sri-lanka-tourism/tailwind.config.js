@@ -1,0 +1,2 @@
+/** @type {import('tailwindcss').Config} */
+module.exports={content:['./src/**/*.{html,ts}'],theme:{extend:{colors:{ocean:'#0E4F5B',teal:'#146C73',lagoon:'#2C8C86',sand:'#F5EFE4',cream:'#FCFAF5',terracotta:'#D96B4C',sunset:'#F29B5B',ink:'#18343A',mist:'#E7EFEB'},fontFamily:{display:['Fraunces','Georgia','serif'],sans:['Manrope','ui-sans-serif','system-ui','sans-serif']},boxShadow:{soft:'0 20px 60px rgba(24,52,58,.10)',lift:'0 24px 80px rgba(14,79,91,.16)'},borderRadius:{'4xl':'2rem'}}},plugins:[]};

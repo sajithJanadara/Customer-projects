@@ -1,0 +1,2 @@
+import { Component, input } from '@angular/core'; import { NgOptimizedImage } from '@angular/common'; import { RouterLink } from '@angular/router'; import { Destination } from '../../models/models'; import { BadgeComponent } from './badge.component';
+@Component({selector:'app-destination-card',standalone:true,imports:[NgOptimizedImage,RouterLink,BadgeComponent],templateUrl: './destination-card.component.html'}) export class DestinationCardComponent{destination=input.required<Destination>();}

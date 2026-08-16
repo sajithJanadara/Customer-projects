@@ -1,0 +1,2 @@
+import { Component, input } from '@angular/core';
+@Component({selector:'app-section-heading',standalone:true,template:`<div class="max-w-3xl"><div class="eyebrow mb-3">{{eyebrow()}}</div><h2 class="display text-4xl font-semibold leading-tight text-ocean sm:text-5xl">{{title()}}</h2>@if(subtitle()){<p class="mt-5 text-base leading-7 text-ink/65 sm:text-lg">{{subtitle()}}</p>}</div>`}) export class SectionHeadingComponent { eyebrow=input(''); title=input(''); subtitle=input(''); }

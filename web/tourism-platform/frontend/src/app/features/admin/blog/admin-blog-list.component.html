@@ -1,0 +1,45 @@
+<section>
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <p class="eyebrow">Content</p>
+      <h1 class="display mt-2 text-5xl font-semibold text-ocean">Blog</h1>
+    </div>
+    <a routerLink="/admin/blog/new" class="rounded-full bg-ocean px-5 py-3 text-sm font-extrabold text-white">
+      New post
+    </a>
+  </div>
+
+  @if (error()) {
+    <div class="mt-6 rounded-2xl bg-red-50 p-4 text-sm font-semibold text-red-700">{{ error() }}</div>
+  }
+
+  <div class="mt-8 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-slate-50 text-xs uppercase tracking-widest text-ink/40">
+        <tr>
+          <th class="px-5 py-4">Post</th>
+          <th class="px-5 py-4">Category</th>
+          <th class="px-5 py-4">Status</th>
+          <th class="px-5 py-4">Updated</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-black/5">
+        @for (item of items(); track item.id) {
+          <tr>
+            <td class="px-5 py-4 font-bold text-ocean">{{ item.title }}</td>
+            <td class="px-5 py-4">{{ item.category }}</td>
+            <td class="px-5 py-4">{{ item.status }}</td>
+            <td class="px-5 py-4 text-ink/50">{{ item.updatedAt | date:'d MMM yyyy' }}</td>
+            <td class="px-5 py-4 text-right">
+              <a [routerLink]="['/admin/blog', item.id, 'edit']" class="mr-4 font-bold text-ocean">Edit</a>
+              <button type="button" (click)="delete(item.id)" class="font-bold text-red-700">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="p-8 text-center text-ink/50">No blog posts found.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

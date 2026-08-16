@@ -1,0 +1,24 @@
+services:
+  mongodb:
+    image: mongo:8
+    container_name: tourism-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: tourism
+      MONGO_INITDB_ROOT_PASSWORD: tourism
+      MONGO_INITDB_DATABASE: tourism
+    ports:
+      - "27017:27017"
+    volumes:
+      - tourism-mongodb-data:/data/db
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: tourism-mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  tourism-mongodb-data:
